@@ -480,6 +480,7 @@ gen-tests file:
     # Create prompt by replacing placeholders
     PROMPT="${TEMPLATE//\[\[CODE\]\]/$CODE}"
     PROMPT="${PROMPT//\[\[FRAMEWORK\]\]/JUnit 5, MockK, Spring Boot Test}"
+    PROMPT="${PROMPT//\[\[LANGUAGE\]\]/kotlin}"
 
     # Write prompt to temp file
     TEMP_PROMPT=$(mktemp)

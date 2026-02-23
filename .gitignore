@@ -34,3 +34,7 @@ build/
 
 ### local report ###
 gitleaks-report.json
+reviews/
+
+### Other files ###
+**/.DS_STore

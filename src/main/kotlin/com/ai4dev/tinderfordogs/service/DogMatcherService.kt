@@ -17,7 +17,7 @@ class DogMatcherService {
     /**
      * Calculate compatibility score between two dogs.
      * Two dogs are considered compatible if they are similar in age, breed, sex and preferences.
-     * The result is a percentage, from 0 to 1.
+     * The result is a percentage, from 0 to 1
      *
      * INFO: This code has no bugs! 🐛
      */
