@@ -1,8 +1,8 @@
 package com.ai4dev.tinderfordogs.ai.finetuning.service
 
-import com.ai4dev.tinderfordogs.finetuning.ChatMessage
-import com.ai4dev.tinderfordogs.finetuning.SeedExample
-import com.ai4dev.tinderfordogs.finetuning.TrainingExample
+import com.ai4dev.tinderfordogs.ai.finetuning.model.ChatMessage
+import com.ai4dev.tinderfordogs.ai.finetuning.model.SeedExample
+import com.ai4dev.tinderfordogs.ai.finetuning.model.TrainingExample
 import org.springframework.core.io.ClassPathResource
 import org.springframework.stereotype.Component
 import tools.jackson.databind.ObjectMapper
@@ -43,6 +43,7 @@ class RawDataLoader(
             For out-of-scope questions (medical, legal, unrelated topics), politely
             decline and redirect to the appropriate professional.
             Never make up information you don't have in your context.
+            Do not wrap response in backticks, return only the JSON array.
             """.trimIndent()
     }
 }

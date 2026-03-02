@@ -1,4 +1,4 @@
-package com.ai4dev.tinderfordogs.finetuning
+package com.ai4dev.tinderfordogs.ai.finetuning.model
 
 data class SeedExample(
     val intent: String,
