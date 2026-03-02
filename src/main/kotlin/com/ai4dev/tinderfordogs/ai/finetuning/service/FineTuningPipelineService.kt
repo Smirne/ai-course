@@ -7,9 +7,9 @@ import org.springframework.stereotype.Service
 class FineTuningPipelineService(
     private val loader: RawDataLoader,
     private val cleaner: DataCleaner,
-    private val augmenter: DataAugmentor,
-    private val datasetSplitter: DatasetSplitter,
-    private val jsonExporter: JsonExporter,
+    private val augmentor: DataAugmentor,
+    private val splitter: DatasetSplitter,
+    private val exporter: JsonlExporter,
     private val jobService: FineTuningJobService,
 ) {
     suspend fun run(submitJob: Boolean = false): FineTuningJob? {
@@ -24,33 +24,33 @@ class FineTuningPipelineService(
         val (cleaned, report) = cleaner.clean(raw)
         println("🧹 Cleaning report: $report")
 
-        // 2. Augment
-        val augmented = augmenter.augment(cleaned, 5)
-        println(" Augment seeds; now they are ${augmented.size}")
+        // 3. Augment
+        val augmented = augmentor.augment(cleaned, variantsPerExample = 10)
+        println("🔧 Augmented to ${augmented.size} examples")
 
         // 3. Clean Again
-        val (cleaned_aug, report_aug)= cleaner.clean(augmented)
+        val (finalExamples, report_aug)= cleaner.clean(augmented)
         println("🧹 Cleaning augmentation: $report_aug")
 
-        // 4. Split
-        val splitted = datasetSplitter.split(cleaned_aug)
-        println("🧹 splitted!")
+        // 5. Split
+        val split = splitter.split(finalExamples)
+        println(
+            "✂️ Split into ${split.train.size} training, ${split.validation.size} validation examples and ${split.test.size} test examples",
+        )
 
-        // 5. Export
-        val exportResult = jsonExporter.export(splitted)
-        println("🧹 exported: ${exportResult.stats}")
+        // 6. Export
+        val export = exporter.export(split)
 
-        // 6. Submit (optional — requires valid OpenAI API key)
+        println("🧹 exported: ${export.stats}")
+        // 7. Submit (optional — requires valid OpenAI API key)
         if (!submitJob) {
-            println("⏸️ Skipping job submission (submitJob=false). Files ready at: ${exportResult.trainFile.parent}")
+            println("⏸️ Skipping job submission (submitJob=false). Files ready at: ${export.trainFile.parent}")
             return null
         }
 
-        val trainFileId = jobService.uploadFile(exportResult.trainFile)
-        val valFileId = jobService.uploadFile(exportResult.validationFile)
+        val trainFileId = jobService.uploadFile(export.trainFile)
+        val valFileId = jobService.uploadFile(export.validationFile)
 
         return jobService.createJob(trainFileId, valFileId)
-
-        return null
     }
 }

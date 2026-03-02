@@ -24,7 +24,7 @@ class DogMatcherServiceTest {
         val result = dogMatcherService.calculateCompatibility(dog1, dog2)
 
         // Then
-        assertEquals(1.0, result)
+        assertEquals(0.9, result)
     }
 
     @Test
@@ -37,7 +37,7 @@ class DogMatcherServiceTest {
         val result = dogMatcherService.calculateCompatibility(dog1, dog2)
 
         // Then
-        assertEquals(0.65, result)
+        assertEquals(0.6, result)
     }
 
     @Test

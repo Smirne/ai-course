@@ -26,10 +26,14 @@ class DatasetSplitter {
             val trainEnd = (shuffled.size * trainRatio).toInt().coerceAtLeast(1)
             val valEnd =
                 trainEnd +
-                        (shuffled.size * valRatio)
-                            .toInt()
-                            .coerceAtLeast(1)
-                            .coerceAtMost(shuffled.size - trainEnd)
+                    (shuffled.size * valRatio)
+                        .toInt()
+                        .coerceAtLeast(1)
+                        .coerceAtMost(shuffled.size - trainEnd)
+
+            println(
+                "✂️ Splitting intent '${group.first().intent}' into $trainEnd training, ${valEnd - trainEnd} validation and ${shuffled.size - valEnd} test examples",
+            )
 
             train += shuffled.subList(0, trainEnd)
             valid += shuffled.subList(trainEnd, valEnd.coerceAtMost(shuffled.size))

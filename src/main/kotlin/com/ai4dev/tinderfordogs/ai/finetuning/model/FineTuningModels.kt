@@ -34,10 +34,3 @@ data class CleaningReport(
     val piiRedacted: Int,
     val outputCount: Int,
 )
-
-data class FineTuningJob(
-    val id: String,
-    val status: String,
-    val model: String,
-    val fineTunedModel: String?,
-)

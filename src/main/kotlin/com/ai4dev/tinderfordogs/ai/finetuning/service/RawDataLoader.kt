@@ -43,7 +43,6 @@ class RawDataLoader(
             For out-of-scope questions (medical, legal, unrelated topics), politely
             decline and redirect to the appropriate professional.
             Never make up information you don't have in your context.
-            Do not wrap response in backticks, return only the JSON array.
             """.trimIndent()
     }
 }

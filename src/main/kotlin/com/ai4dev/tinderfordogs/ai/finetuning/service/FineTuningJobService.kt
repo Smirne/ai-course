@@ -6,12 +6,6 @@ import org.springframework.http.client.MultipartBodyBuilder
 import org.springframework.stereotype.Service
 import java.io.File
 
-data class FileUploadResponse(
-    val id: String,
-    val filename: String,
-    val bytes: Long,
-)
-
 @Service
 class FineTuningJobService(
     private val openAIService: OpenAIService,
@@ -52,11 +46,11 @@ class FineTuningJobService(
                 "model" to baseModel,
                 "suffix" to suffix,
                 "hyperparameters" to
-                        mapOf(
-                            "n_epochs" to "auto",
-                            "batch_size" to "auto",
-                            "learning_rate_multiplier" to "auto",
-                        ),
+                    mapOf(
+                        "n_epochs" to "auto",
+                        "batch_size" to "auto",
+                        "learning_rate_multiplier" to "auto",
+                    ),
             )
 
         val job = openAIService.createFineTuningJob(body)

@@ -14,7 +14,7 @@ data class ExportResult(
 )
 
 @Component
-class JsonExporter(
+class JsonlExporter(
     private val mapper: ObjectMapper,
 ) {
     fun export(

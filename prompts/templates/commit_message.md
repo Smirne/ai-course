@@ -28,7 +28,7 @@ Generate a conventional commit message for these changes:
 ### Rules
 - Subject: imperative mood, lowercase, no period, max 50 chars
 - Body: explain WHAT and WHY (not HOW), wrap at 72 chars
-- Footer: reference issues (if present), breaking changes
+- Footer: reference issues, breaking changes
 
 ### Examples
 ```
@@ -49,4 +49,4 @@ NullPointerException when no dogs match criteria.
 ## Output
 Generate ONLY the commit message following the format above.
 Do NOT include any explanations or markdown code blocks.
-Add 'Closes #xxx' ONLY if the issue #xxx is in this repo (eg: branch name or changelog).
+Add 'Closes #123' only if the issue is in this repo.

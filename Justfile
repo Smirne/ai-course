@@ -314,8 +314,7 @@ clean:
 package: check-mise
     @echo "{{ BLUE }}📦 Packaging application...{{ NC }}"
     @./mvnw clean package -DskipTests
-    @echo "{{ GREEN }}✅ JAR created: target/{{PROJECT_NAME}}.jar{{ NC }}"jus
-
+    @echo "{{ GREEN }}✅ JAR created: target/{{PROJECT_NAME}}.jar{{ NC }}"
 
 # ============================================
 # Helper: Call AI with role
@@ -430,8 +429,8 @@ review file:
     echo -e "{{ BLUE }}🔍 LLM (Reviewer) is analyzing {{file}}...{{ NC }}"
 
     if [ ! -f "{{file}}" ]; then
-        echo -e "{{ RED }}❌ File not found: {{file}}{{ NC }}"
-        exit 1
+      echo -e "{{ RED }}❌ File not found: {{file}}{{ NC }}"
+      exit 1
     fi
 
     CODE=$(cat "{{file}}")
@@ -459,7 +458,6 @@ review file:
     echo ""
     echo -e "{{ GREEN }}✅ Review saved to: $REVIEW_FILE{{ NC }}"
 
-
 # ============================================
 # ROLE: TESTER (Test Generation)
 # ============================================
@@ -480,7 +478,6 @@ gen-tests file:
     # Create prompt by replacing placeholders
     PROMPT="${TEMPLATE//\[\[CODE\]\]/$CODE}"
     PROMPT="${PROMPT//\[\[FRAMEWORK\]\]/JUnit 5, MockK, Spring Boot Test}"
-    PROMPT="${PROMPT//\[\[LANGUAGE\]\]/kotlin}"
 
     # Write prompt to temp file
     TEMP_PROMPT=$(mktemp)
@@ -499,3 +496,29 @@ gen-tests file:
 
     echo -e "{{ GREEN }}✅ Tests created at: $TEST_FILE{{ NC }}"
     echo -e "{{ BLUE }}💡 Run tests: just test{{ NC }}"
+
+# Comparison: cloud vs local
+compare-models prompt="Explain what a token is in 2 sentences":
+    #!/usr/bin/env bash
+    echo "🔵 Cloud (writer — Claude Sonnet):"
+    curl -s -X POST {{LITELLM_URL}} \
+      -H "Content-Type: application/json" \
+      -H "Authorization: Bearer {{LITELLM_KEY}}" \
+      -d '{"model":"writer","messages":[{"role":"user","content":"{{prompt}}"}]}' \
+      | jq -r '.choices[0].message.content'
+    echo ""
+    echo "🟢 Local (local-fast — Llama 3.2 3B):"
+    curl -s -X POST {{LITELLM_URL}} \
+      -H "Content-Type: application/json" \
+      -H "Authorization: Bearer {{LITELLM_KEY}}" \
+      -d '{"model":"local-fast","messages":[{"role":"user","content":"{{prompt}}"}]}' \
+      | jq -r '.choices[0].message.content'
+
+# Test local embedding
+test-embed text="Hello world":
+    #!/usr/bin/env bash
+    curl -s http://localhost:4000/embeddings \
+      -H "Content-Type: application/json" \
+      -H "Authorization: Bearer {{LITELLM_KEY}}" \
+      -d '{"model":"local-embed","input":"{{text}}"}' \
+      | jq '{model:.model, dimensions:(.data[0].embedding|length), first_5:.data[0].embedding[:5]}'
