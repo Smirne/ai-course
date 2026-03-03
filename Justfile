@@ -424,7 +424,7 @@ commit:
 # ============================================
 
 # Review code file (saves report)
-review file:
+review file user_message:
     #!/usr/bin/env bash
     echo -e "{{ BLUE }}🔍 LLM (Reviewer) is analyzing {{file}}...{{ NC }}"
 
@@ -434,13 +434,13 @@ review file:
     fi
 
     CODE=$(cat "{{file}}")
+    USER_MESSAGE="{{user_message}}"
 
     TEMPLATE=$(cat prompts/templates/code_review.md)
 
     # Create prompt by replacing placeholders
-    PROMPT="${TEMPLATE//\[\[LANGUAGE\]\]/kotlin}"
-    PROMPT="${PROMPT//\[\[CONTEXT\]\]/Spring Boot service}"
-    PROMPT="${PROMPT//\[\[CODE\]\]/$CODE}"
+    PROMPT="${TEMPLATE//\[\[CODE\]\]/$CODE}"
+    PROMPT="${PROMPT//\[\[USER_MESSAGE\]\]/$USER_MESSAGE}"
 
     # Write prompt to temp file
     TEMP_PROMPT=$(mktemp)

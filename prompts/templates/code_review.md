@@ -26,7 +26,7 @@ Provide your review in this structure:
 
 ### Issues Found
 - **[SEVERITY]** [Issue description]
-    - Location: [line numbers and function name]
+    - Location: [line numbers or function name]
     - Impact: [explain the problem]
     - Suggestion: [how to fix]
 
